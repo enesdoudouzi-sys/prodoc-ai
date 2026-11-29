@@ -11,17 +11,8 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![License](https://img.shields.io/badge/License-MIT-22c55e)](LICENSE)
 
 </div>
-
----
-
-## Screenshot
-
-> *Upload → Extract → Visualize*
-
-![ProDoc AI Demo](docs/screenshot-ui.png)
 
 ---
 
