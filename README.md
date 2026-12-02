@@ -45,7 +45,7 @@ Prototyp für lokale Entwicklung und Portfolio-Demonstration. Es gibt derzeit ke
 │                                                      │
 │   ┌──────────────┐        ┌──────────────────────┐   │
 │   │  Dokumente   │        │      Prozesse        │   │
-│   │  Upload+List │        │  BPMN-Editor+Viewer  │   │
+│   │ Upload+Ergebnis │        │  BPMN-Editor+Viewer  │   │
 │   └──────┬───────┘        └──────────┬───────────┘   │
 └──────────┼───────────────────────────┼───────────────┘
            │  HTTP/REST                │
@@ -110,8 +110,6 @@ npm run dev
 |---|---|---|
 | `GET` | `/health` | Status-Check |
 | `POST` | `/dokumente/` | Dokument hochladen + analysieren |
-| `GET` | `/dokumente/` | Alle verarbeiteten Dokumente |
-| `DELETE` | `/dokumente/` | Verlauf leeren |
 | `POST` | `/prozesse/bpmn` | Prozessbeschreibung → BPMN XML |
 
 **Beispiel — Dokument hochladen:**
@@ -137,21 +135,6 @@ curl -X POST http://localhost:8000/dokumente/ \
   }
 }
 ```
-
----
-
-## Lernmodule — Enes Doudouzi (AI Engineering)
-
-| Modul | Thema | Woche | Status |
-|---|---|---|---|
-| E-001 | Prototyp-Review & Tech-Stack | 1 | ✅ Fertig |
-| E-002 | Datenmodell: Mehrfachpositionen | 2 | ⬜ Offen |
-| E-003 | SQLite DB + SQLAlchemy | 3 | ⬜ Offen |
-| E-004 | Event Log Design | 3 | ⬜ Offen |
-| E-005 | Regelbasierter Extraktor (Baseline) | 4 | ⬜ Offen |
-| E-006 | Evaluation: KI vs. Regelbasiert | 5 | ⬜ Offen |
-| E-007 | CSV / SQL Export-Endpoints | 6 | ⬜ Offen |
-| E-008 | Docker + Cloud Deployment | 8 | ⬜ Offen |
 
 ---
 
