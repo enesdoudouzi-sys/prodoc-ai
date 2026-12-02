@@ -110,6 +110,8 @@ npm run dev
 |---|---|---|
 | `GET` | `/health` | Status-Check |
 | `POST` | `/dokumente/` | Dokument hochladen + analysieren |
+| `GET` | `/dokumente/` | Kompatibilitätsroute; liefert immer eine leere Liste (keine Serverhistorie) |
+| `DELETE` | `/dokumente/` | Kompatibilitätsroute; es werden keine Dokumente serverseitig gespeichert |
 | `POST` | `/prozesse/bpmn` | Prozessbeschreibung → BPMN XML |
 
 **Beispiel — Dokument hochladen:**
