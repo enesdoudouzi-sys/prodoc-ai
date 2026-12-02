@@ -22,11 +22,19 @@
 |---|---|
 | 📄 **Dokument-Upload** | PDF, TXT, MD — bis 10 MB |
 | 🤖 **KI-Extraktion** | Typ, Absender, Empfänger, Datum, Betrag, Referenz via Gemini |
-| 🔄 **BPMN-Generierung** | Prozessbeschreibung → valides BPMN 2.0 XML |
+| 🔄 **BPMN-Generierung** | Prozessbeschreibung → BPMN-2.0-XML mit Strukturprüfung |
 | 👁️ **BPMN-Viewer** | Interaktive Visualisierung mit bpmn.js |
-| 📋 **Verlauf** | Alle verarbeiteten Dokumente mit Zeitstempel |
+| 🧾 **Ergebnisse** | Nach der Analyse im aktuellen Browserfenster; keine serverseitige Historie |
 
 ---
+
+## Daten & Datenschutz
+
+Dokumenttexte und Prozessbeschreibungen werden zur Verarbeitung an Google Gemini gesendet. Dieses Projekt speichert Analyseergebnisse derzeit nicht dauerhaft im Backend; die Dokumentergebnisse bleiben nur im geöffneten Browserfenster. Lade keine vertraulichen oder personenbezogenen Dokumente in diese Demo.
+
+## Projektstatus
+
+Prototyp für lokale Entwicklung und Portfolio-Demonstration. Es gibt derzeit keine öffentliche Live-Demo, keine Benutzerkonten und keine dauerhafte Datenbank.
 
 ## Architektur
 
