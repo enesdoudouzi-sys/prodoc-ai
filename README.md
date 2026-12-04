@@ -1,155 +1,163 @@
 <div align="center">
 
-# ⚡ ProDoc AI
+# ProDoc AI
 
-**KI-gestützte Dokumentenverarbeitung und Prozessanalyse für KMUs**
+**Dokumente strukturiert auslesen und Geschäftsprozesse als BPMN sichtbar machen.**
 
-*Dokumente hochladen → KI extrahiert Daten → Prozess wird als BPMN visualisiert*
+Ein KI-gestützter Prototyp für Dokumentenverarbeitung: PDF-, TXT- und Markdown-Dateien analysieren, wichtige Geschäftsdaten extrahieren und Prozessbeschreibungen in BPMN-Diagramme umwandeln.
 
-[![CI](https://github.com/enesdoudouzi-sys/prodoc-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/enesdoudouzi-sys/prodoc-ai/actions)
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![CI](https://github.com/enesdoudouzi-sys/prodoc-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/enesdoudouzi-sys/prodoc-ai/actions/workflows/ci.yml)
+![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 
 </div>
 
 ---
 
-## Features
+## Überblick
 
-| Feature | Beschreibung |
+ProDoc AI verbindet zwei typische Aufgaben in einem kleinen Full-Stack-Projekt:
+
+1. Ein Dokument hochladen und mit Gemini strukturierte Felder wie Dokumenttyp, Absender, Empfänger, Datum, Betrag und Referenz extrahieren.
+2. Einen Geschäftsprozess in natürlicher Sprache beschreiben und daraus BPMN-XML mit Prozessschritten erzeugen. Das Diagramm wird im Browser mit `bpmn-js` dargestellt.
+
+Das Repository eignet sich als Beispiel für Python-/FastAPI-Entwicklung, LLM-Integration mit strukturierten Ergebnissen und ein React-/TypeScript-Frontend.
+
+> **Projektstatus:** lokaler Prototyp. Es gibt derzeit keine öffentliche Live-Demo und keine dauerhafte Datenbank.
+
+## Funktionen
+
+| Bereich | Aktueller Umfang |
 |---|---|
-| 📄 **Dokument-Upload** | PDF, TXT, MD — bis 10 MB |
-| 🤖 **KI-Extraktion** | Typ, Absender, Empfänger, Datum, Betrag, Referenz via Gemini |
-| 🔄 **BPMN-Generierung** | Prozessbeschreibung → valides BPMN 2.0 XML |
-| 👁️ **BPMN-Viewer** | Interaktive Visualisierung mit bpmn.js |
-| 📋 **Verlauf** | Alle verarbeiteten Dokumente mit Zeitstempel |
-
----
+| Dokumente | PDF, TXT und Markdown hochladen; maximal 10 MB |
+| Extraktion | Typ (Rechnung, Vertrag, Bestellung oder unbekannt), Absender, Empfänger, Datum, Betrag, Referenz und Kurzbeschreibung |
+| Prozesse | Prozessbeschreibung an Gemini senden und BPMN-XML sowie eine Liste der Schritte erhalten |
+| Visualisierung | BPMN-XML im Frontend mit `bpmn-js` anzeigen |
+| API | FastAPI-Endpunkte mit Pydantic-Modellen und Swagger-Dokumentation |
+| Qualität | API-Tests mit gemockten Gemini-Aufrufen; GitHub Actions führt Backend-Tests aus |
 
 ## Architektur
 
-```
-┌─────────────────────────────────────────────────────┐
-│                     Frontend                         │
-│          React · TypeScript · Vite · bpmn.js         │
-│                                                      │
-│   ┌──────────────┐        ┌──────────────────────┐   │
-│   │  Dokumente   │        │      Prozesse        │   │
-│   │  Upload+List │        │  BPMN-Editor+Viewer  │   │
-│   └──────┬───────┘        └──────────┬───────────┘   │
-└──────────┼───────────────────────────┼───────────────┘
-           │  HTTP/REST                │
-┌──────────▼───────────────────────────▼───────────────┐
-│                   FastAPI Backend                     │
-│                                                      │
-│   POST /dokumente/   ──►  Extraktor Service          │
-│   POST /prozesse/bpmn ──► BPMN Generator Service     │
-│                                                      │
-│              ↕ google-genai SDK                      │
-│           Google Gemini 2.0 Flash                    │
-└──────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    U[React + TypeScript UI] -->|HTTP via Vite Proxy| A[FastAPI]
+    A --> D[Dokument-API]
+    A --> P[Prozess-API]
+    D --> X[PDF/Text Extraktor]
+    P --> B[BPMN Generator]
+    X --> G[Gemini API]
+    B --> G
+    P -->|BPMN XML + Schritte| U
 ```
 
----
+**Technologien:** Python 3.11, FastAPI, Pydantic, Google GenAI SDK, PyPDF2, React 18, TypeScript, Vite, `bpmn-js`, pytest und GitHub Actions.
 
-## Stack
+## Lokal starten
 
-| Bereich | Technologie |
-|---|---|
-| **Backend** | Python 3.11 · FastAPI · Pydantic v2 |
-| **KI** | Google Gemini 2.0 Flash · google-genai SDK |
-| **Frontend** | React 18 · TypeScript · Vite · bpmn.js |
-| **DevOps** | Docker · GitHub Actions CI |
+### Voraussetzungen
 
----
+- Python 3.11 oder neuer
+- Node.js und npm
+- Ein Google Gemini API-Schlüssel
 
-## Quickstart
+### Backend
+
+Vom Repository-Hauptverzeichnis aus:
 
 ```bash
 git clone https://github.com/enesdoudouzi-sys/prodoc-ai.git
 cd prodoc-ai
-cp .env.example .env
-# GOOGLE_API_KEY in .env eintragen
-```
 
-**Backend starten:**
-```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+
+export GOOGLE_API_KEY="dein-api-schluessel"
 cd backend
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-**Frontend starten:**
+Die API-Dokumentation ist anschließend unter [http://localhost:8000/docs](http://localhost:8000/docs) erreichbar.
+
+### Frontend
+
+In einem zweiten Terminal, aus dem Repository-Hauptverzeichnis:
+
 ```bash
-cd frontend
+cd prodoc-ai/frontend
 npm install
 npm run dev
 ```
 
-| Service | URL |
-|---|---|
-| API Docs (Swagger) | http://localhost:8000/docs |
-| Frontend | http://localhost:5173 |
+Öffne [http://localhost:5173](http://localhost:5173). Die Vite-Entwicklungskonfiguration leitet `/api` an das lokale Backend unter Port 8000 weiter.
 
----
+## API
 
-## API Endpoints
-
-| Methode | Route | Beschreibung |
+| Methode | Route | Funktion |
 |---|---|---|
-| `GET` | `/health` | Status-Check |
-| `POST` | `/dokumente/` | Dokument hochladen + analysieren |
-| `GET` | `/dokumente/` | Alle verarbeiteten Dokumente |
-| `DELETE` | `/dokumente/` | Verlauf leeren |
-| `POST` | `/prozesse/bpmn` | Prozessbeschreibung → BPMN XML |
+| `GET` | `/health` | API-Status |
+| `POST` | `/dokumente/` | Datei hochladen und analysieren |
+| `GET` | `/dokumente/` | Im aktuellen Backend-Prozess gespeicherte Ergebnisse abrufen |
+| `DELETE` | `/dokumente/` | Den temporären Verlauf leeren |
+| `POST` | `/prozesse/bpmn` | Beschreibung in BPMN-Ergebnis umwandeln |
 
-**Beispiel — Dokument hochladen:**
+### Dokument analysieren
+
 ```bash
 curl -X POST http://localhost:8000/dokumente/ \
   -F "datei=@rechnung.pdf"
 ```
 
-**Response:**
-```json
-{
-  "id": "550e8400-e29b-41d4-a716-446655440000",
-  "created_at": "2026-11-27T10:00:00Z",
-  "dateiname": "rechnung.pdf",
-  "status": "erfolgreich",
-  "typ": "rechnung",
-  "daten": {
-    "absender": "Muster GmbH",
-    "empfaenger": "Kunde AG",
-    "datum": "2026-11-01",
-    "betrag": "1.250,00 EUR",
-    "referenz": "RE-2026-0042"
-  }
-}
+### BPMN erzeugen
+
+```bash
+curl -X POST http://localhost:8000/prozesse/bpmn \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Rechnungsfreigabe",
+    "beschreibung": "Die Rechnung geht ein. Die Buchhaltung prüft sie. Bei Beträgen über 1000 Euro genehmigt die Geschäftsführung. Danach wird die Rechnung bezahlt."
+  }'
 ```
 
----
+Die Antwort enthält den Prozessnamen, die Beschreibung, die erkannten Schritte und das BPMN-XML.
 
-## Lernmodule — Enes Doudouzi (AI Engineering)
+## Tests
 
-| Modul | Thema | Woche | Status |
-|---|---|---|---|
-| E-001 | Prototyp-Review & Tech-Stack | 1 | ✅ Fertig |
-| E-002 | Datenmodell: Mehrfachpositionen | 2 | ⬜ Offen |
-| E-003 | SQLite DB + SQLAlchemy | 3 | ⬜ Offen |
-| E-004 | Event Log Design | 3 | ⬜ Offen |
-| E-005 | Regelbasierter Extraktor (Baseline) | 4 | ⬜ Offen |
-| E-006 | Evaluation: KI vs. Regelbasiert | 5 | ⬜ Offen |
-| E-007 | CSV / SQL Export-Endpoints | 6 | ⬜ Offen |
-| E-008 | Docker + Cloud Deployment | 8 | ⬜ Offen |
+```bash
+cd backend
+pytest tests/ -v
+```
 
----
+Die API-Tests mocken die Gemini-Aufrufe; für sie ist kein API-Schlüssel erforderlich.
 
-## Team
+## Grenzen und Datenschutz
 
-**Enes Doudouzi** — AI Engineering & Softwareentwicklung  
-**Ahmet** — Process Optimization & Business Analysis
+- Die Dokumenthistorie liegt derzeit nur im Arbeitsspeicher des Backend-Prozesses. Sie geht bei einem Neustart verloren und wird nicht zwischen mehreren Instanzen geteilt.
+- Die Dokumentextraktion sendet bis zu 4.000 Zeichen extrahierten Text an die Gemini API. Für vertrauliche oder personenbezogene Dokumente sollte diese Demo nicht ohne passende Datenschutz- und Sicherheitsmaßnahmen eingesetzt werden.
+- Generierte BPMN-Ausgaben werden nicht serverseitig gegen ein BPMN-Schema validiert. Bitte Ergebnisse fachlich prüfen.
+- Die API hat aktuell keine Benutzeranmeldung. Sie ist als lokaler Prototyp gedacht und sollte nicht ungeschützt öffentlich bereitgestellt werden.
 
-*Intelligent Process Optimization Lab*
+## Projektstruktur
+
+```text
+backend/
+  app/
+    api/          # Dokument- und Prozessrouten
+    models/       # Pydantic-Modelle
+    services/     # Gemini-Extraktion und BPMN-Generierung
+  tests/          # API-Tests
+frontend/
+  src/
+    components/   # Upload, Ergebnis-Karten und BPMN-Viewer
+    hooks/        # API-Aufrufe
+    pages/        # Dokumente und Prozesse
+```
+
+## Nächste sinnvolle Ausbauschritte
+
+- Ergebnisse dauerhaft in SQLite oder PostgreSQL speichern
+- Extraktion mit einem regelbasierten Baseline-Verfahren vergleichen und evaluieren
+- BPMN-Ausgabe serverseitig validieren
+- Authentifizierung, konfigurierbare Limits und produktionsgerechte Bereitstellung ergänzen
