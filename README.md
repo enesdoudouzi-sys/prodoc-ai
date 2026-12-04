@@ -86,7 +86,7 @@ Die API-Dokumentation ist anschließend unter [http://localhost:8000/docs](http:
 In einem zweiten Terminal, aus dem Repository-Hauptverzeichnis:
 
 ```bash
-cd prodoc-ai/frontend
+cd frontend
 npm install
 npm run dev
 ```
