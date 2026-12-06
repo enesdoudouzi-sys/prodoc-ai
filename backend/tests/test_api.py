@@ -55,11 +55,6 @@ def test_dokument_falscher_typ():
     assert r.status_code == 400
 
 
-def test_alle_dokumente():
-    r = client.get("/dokumente/")
-    assert r.status_code == 200
-    assert isinstance(r.json(), list)
-
 
 def test_prozess_zu_bpmn():
     with patch("app.api.prozesse.generiere_bpmn", return_value=MOCK_BPMN):
@@ -77,7 +72,6 @@ def test_prozess_leer():
     assert r.status_code == 400
 
 
-def test_verlauf_loeschen():
-    client.delete("/dokumente/")
-    r = client.get("/dokumente/")
-    assert r.json() == []
+def test_shared_document_history_is_not_exposed():
+    assert client.get("/dokumente/").status_code == 405
+    assert client.delete("/dokumente/").status_code == 405
