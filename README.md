@@ -18,13 +18,15 @@
 
 ## Features
 
+> **Datenschutzhinweis:** Dokumente werden an Gemini zur Analyse übertragen. Lade keine vertraulichen oder personenbezogenen Dokumente hoch. Ergebnisse sind nicht dauerhaft gespeichert.
+
 | Feature | Beschreibung |
 |---|---|
 | 📄 **Dokument-Upload** | PDF, TXT, MD — bis 10 MB |
 | 🤖 **KI-Extraktion** | Typ, Absender, Empfänger, Datum, Betrag, Referenz via Gemini |
 | 🔄 **BPMN-Generierung** | Prozessbeschreibung → valides BPMN 2.0 XML |
 | 👁️ **BPMN-Viewer** | Interaktive Visualisierung mit bpmn.js |
-| 📋 **Verlauf** | Alle verarbeiteten Dokumente mit Zeitstempel |
+| 📋 **Ergebnisse** | Die Analyseergebnisse werden in der aktuellen Browser-Sitzung angezeigt; der Backend-Service speichert keine gemeinsame Dokumenthistorie. |
 
 ---
 
@@ -48,7 +50,7 @@
 │   POST /prozesse/bpmn ──► BPMN Generator Service     │
 │                                                      │
 │              ↕ google-genai SDK                      │
-│           Google Gemini 2.0 Flash                    │
+│           Google Gemini 2.0 Flash. Dokumentinhalte werden zur Verarbeitung an Googles Gemini API gesendet.                    │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -102,8 +104,6 @@ npm run dev
 |---|---|---|
 | `GET` | `/health` | Status-Check |
 | `POST` | `/dokumente/` | Dokument hochladen + analysieren |
-| `GET` | `/dokumente/` | Alle verarbeiteten Dokumente |
-| `DELETE` | `/dokumente/` | Verlauf leeren |
 | `POST` | `/prozesse/bpmn` | Prozessbeschreibung → BPMN XML |
 
 **Beispiel — Dokument hochladen:**
