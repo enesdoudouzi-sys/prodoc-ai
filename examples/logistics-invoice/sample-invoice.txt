@@ -1,0 +1,23 @@
+MUSTERRECHNUNG — FIKTIVE DEMODATEN
+
+Nordlicht Transport GmbH
+Hafenstraße 12
+20457 Hamburg
+
+Rechnung an:
+Beispiel Logistik GmbH
+Lagerweg 4
+60314 Frankfurt am Main
+
+Rechnungsnummer: RE-DEMO-2026-041
+Rechnungsdatum: 18.12.2026
+Leistungszeitraum: 01.12.2026 bis 05.12.2026
+
+Leistung: Fiktiver Straßentransport Hamburg–Frankfurt
+Nettobetrag: 2.450,00 EUR
+Umsatzsteuer (19 %): 465,50 EUR
+Rechnungsbetrag: 2.915,50 EUR
+
+Bitte überweisen Sie den Rechnungsbetrag innerhalb von 14 Tagen.
+
+Hinweis: Diese Rechnung ist frei erfunden und ausschließlich für die Software-Demo bestimmt. Sie ist kein Zahlungsbeleg.
