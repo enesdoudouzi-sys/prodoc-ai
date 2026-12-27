@@ -1,0 +1,14 @@
+{
+  "typ": "rechnung",
+  "absender": "Nordlicht Transport GmbH",
+  "empfaenger": "Beispiel Logistik GmbH",
+  "datum": "2026-12-18",
+  "betrag": "2915.50 EUR",
+  "referenz": "RE-DEMO-2026-041",
+  "beschreibung": "Fiktive Transportrechnung für einen Straßentransport von Hamburg nach Frankfurt.",
+  "rohfelder": {
+    "netto": "2450.00 EUR",
+    "umsatzsteuer": "465.50 EUR",
+    "leistungszeitraum": "2026-12-01 bis 2026-12-05"
+  }
+}
