@@ -28,6 +28,10 @@
 
 ---
 
+## Beispiel: Transportrechnung
+
+Eine vollständige Demo mit einer frei erfundenen Transportrechnung, fachlichen Vergleichswerten und einer BPMN-Prozessbeschreibung liegt unter [`examples/logistics-invoice/`](examples/logistics-invoice/). Sie zeigt den Rechnungseingang mit manueller Prüfung und Klärung fehlender Angaben. Die KI genehmigt keine Rechnung und löst keine Zahlung aus. Modellantworten können von den erwarteten Werten abweichen; die Beispielwerte dienen dem manuellen Vergleich.
+
 ## Architektur
 
 ```
@@ -79,6 +83,7 @@ cp .env.example .env
 cd backend
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+set -a && source ../.env && set +a
 uvicorn app.main:app --reload
 ```
 
@@ -131,6 +136,10 @@ curl -X POST http://localhost:8000/dokumente/ \
 ```
 
 ---
+
+## Pilotangebot
+
+Für einen eng begrenzten Logistik-Pilot sind Umfang, Erfolgskriterien, Festpreis und Datenfreigabe vorab gemeinsam festzulegen. Das [Pilotangebot](docs/pilotangebot-logistik.md) beschreibt ein Beispiel mit einem Dokumenttyp, manueller Prüfung und klaren Ausschlüssen. Die Demo ist noch kein produktionsreifes Rechnungssystem.
 
 ## Lernmodule — Enes Doudouzi (AI Engineering)
 
