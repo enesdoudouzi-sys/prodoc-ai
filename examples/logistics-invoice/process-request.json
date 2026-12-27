@@ -1,0 +1,4 @@
+{
+  "name": "Prüfung einer eingehenden Transportrechnung",
+  "beschreibung": "Eine Transportrechnung geht per E-Mail ein. Eine zuständige Person prüft Absender, Empfänger, Rechnungsnummer, Datum und Gesamtbetrag. Die Rechnung wird mit Transportauftrag und Leistungszeitraum abgeglichen. Wenn Angaben fehlen oder abweichen, wird sie zur manuellen Klärung zurückgestellt. Bei vollständigen Angaben bestätigt eine zuständige Person die sachliche Prüfung. Danach wird die freigegebene Rechnung an den bestehenden Buchhaltungsprozess übergeben und der Prüfstatus dokumentiert."
+}
