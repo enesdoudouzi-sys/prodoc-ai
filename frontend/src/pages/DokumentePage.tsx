@@ -11,7 +11,7 @@ export default function DokumentePage() {
       <div>
         <h2 style={{ color: "#f3f4f6", margin: "0 0 4px", fontSize: 20 }}>Dokument analysieren</h2>
         <p style={{ color: "#6b7280", margin: 0, fontSize: 14 }}>
-          Lade eine Rechnung, einen Vertrag oder eine Bestellung hoch — die KI extrahiert alle relevanten Daten.
+          Lade eine Rechnung, einen Vertrag oder eine Bestellung hoch. Die KI versucht zentrale Angaben als Vorschlag zu erkennen; prüfe alle Werte vor der Verwendung. Für diese Demo nur fiktive Belege nutzen — Dokumenttext wird an Google Gemini übermittelt.
         </p>
       </div>
 
