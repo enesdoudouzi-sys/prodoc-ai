@@ -139,7 +139,7 @@ curl -X POST http://localhost:8000/dokumente/ \
 
 ## Pilotangebot
 
-Für einen eng begrenzten Logistik-Pilot sind Umfang, Erfolgskriterien, Festpreis und Datenfreigabe vorab gemeinsam festzulegen. Das [Pilotangebot](docs/pilotangebot-logistik.md) beschreibt ein Beispiel mit einem Dokumenttyp, manueller Prüfung und klaren Ausschlüssen. Die Demo ist noch kein produktionsreifes Rechnungssystem.
+Der erste Prozesscheck ist als Testangebot mit 249 € Festpreis angesetzt: ein 45-minütiges Gespräch, eine BPMN-Skizze und eine Demo mit fiktiven Daten. Details und Ausschlüsse stehen im [Pilotangebot](docs/pilotangebot-logistik.md). Das ist kein produktionsreifes Rechnungssystem.
 
 ## Lernmodule — Enes Doudouzi (AI Engineering)
 
