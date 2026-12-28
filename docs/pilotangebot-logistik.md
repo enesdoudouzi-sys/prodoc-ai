@@ -1,24 +1,21 @@
-# Pilotangebot: Transportrechnungen prüfen und Prozess sichtbar machen
+# Pilotangebot: Transportrechnungs-Prozesscheck
 
 ## Für wen
 
-Kleine Logistik-, Speditions- oder Lagerteams, die eingehende Transportrechnungen heute manuell sortieren und wichtige Angaben gegen Transportaufträge prüfen.
+Kleine Logistik-, Speditions- oder Lagerteams, die eingehende Transportrechnungen heute manuell sortieren und Angaben gegen Transportaufträge prüfen.
 
-## Ergebnis des Piloten
+## Festes Einstiegsangebot
 
-- Ein dokumentierter Ablauf für genau einen Rechnungseingang-Prozess.
-- Ein Prototyp, der Rechnungsart, Absender, Empfänger, Datum, Betrag und Referenz als Prüfvorschlag extrahiert.
-- Ein BPMN-Ablauf mit manueller Prüfung und einem klaren Weg für fehlende oder abweichende Angaben.
-- Ein kurzer Ergebnisbericht: welche Felder in den vereinbarten Beispielen korrekt erkannt wurden, wo Fehler auftraten und was vor einem produktiven Einsatz noch fehlt.
+**249 € Festpreis** für die ersten zwei klar begrenzten Prozesschecks.
 
-## Umfang und Ablauf
+Enthalten:
+- Ein 45-minütiges Gespräch zu genau einem Rechnungseingangsprozess.
+- Eine BPMN-Skizze mit Prüf- und Klärungsschritten.
+- Eine Demo mit der synthetischen Beispielrechnung aus diesem Repository.
+- Eine kurze Ergebnisliste mit offenen Fragen, Risiken und dem sinnvollsten nächsten Schritt.
+- Übergabe innerhalb von drei Werktagen nach dem Gespräch.
 
-1. Kurzes Gespräch, um Prozess, Dokumenttyp und Erfolgskriterien einzugrenzen.
-2. Analyse eines Dokumenttyps und der vorhandenen Prüfschritte.
-3. Demo mit synthetischen Beispielen oder vom Kunden ausdrücklich freigegebenen, datenschutzgerecht bereitgestellten Testbelegen.
-4. Gemeinsame Durchsicht der Ergebnisse und Übergabe des Prozessbilds sowie einer priorisierten nächsten-Schritte-Liste.
-
-Der Festpreis und Zeitplan werden nach dem ersten Gespräch schriftlich festgelegt. Zusätzliche Dokumenttypen oder Integrationen gehören in ein separates Angebot.
+Der Preis umfasst keine kundenspezifische Softwareentwicklung. Zusätzliche Dokumenttypen, echte Belege oder Integrationen werden separat angeboten.
 
 ## Nicht enthalten
 
@@ -29,10 +26,10 @@ Der Festpreis und Zeitplan werden nach dem ersten Gespräch schriftlich festgele
 
 ## Daten und Grenzen
 
-Die aktuelle Demo nutzt Google Gemini und speichert den Verlauf nur im Arbeitsspeicher eines einzelnen Backend-Prozesses. Vor jedem Einsatz mit echten Geschäftsbelegen müssen Datenfluss, Freigabe, Aufbewahrung und geeignete Vereinbarungen mit dem Kunden geklärt werden. Keine echten Belege ohne ausdrückliche Freigabe und vereinbarte Verarbeitung verwenden.
+Die Demo nutzt Google Gemini und speichert den Verlauf nur im Arbeitsspeicher eines einzelnen Backend-Prozesses. Für dieses Einstiegsangebot werden ausschließlich synthetische Beispieldaten verwendet. Ein Pilot mit echten Geschäftsbelegen setzt vorherige Freigabe und eine passende Klärung von Datenfluss, Zugriff, Aufbewahrung und Verarbeitung voraus.
 
-Jede extrahierte Angabe wird von einer zuständigen Person geprüft. Die Software liefert Vorschläge und ersetzt keine fachliche Rechnungsprüfung.
+Jede extrahierte Angabe muss von einer zuständigen Person geprüft werden. Die Software liefert Vorschläge und ersetzt keine fachliche Rechnungsprüfung.
 
 ## Erste Kontakt-Nachricht
 
-> Hallo [Name], ich entwickle einen kleinen Prototyp für den Eingang und die Prüfung von Transportrechnungen. Er liest zentrale Angaben als Vorschlag aus und macht den Ablauf samt manueller Prüfschritte sichtbar. Ich suche ein Logistikteam für einen eng begrenzten, bezahlten Pilot an einem Dokumenttyp. Wir würden Erfolgskriterien, Datenfreigabe und Festpreis vorab festlegen. Wäre ein kurzes Gespräch dazu interessant?
+> Hallo [Name], ich entwickle einen kleinen Prototyp für den Eingang und die Prüfung von Transportrechnungen. Ich biete gerade einen eng begrenzten Prozesscheck an: 45 Minuten Gespräch, eine BPMN-Skizze und eine kurze Ergebnisliste, vorgeführt mit fiktiven Daten. Der Festpreis beträgt 249 €. Es gibt keine automatische Buchung und wir brauchen dafür keine echten Belege. Wäre das für euch interessant?
