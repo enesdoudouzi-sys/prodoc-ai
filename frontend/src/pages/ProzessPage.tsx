@@ -20,7 +20,7 @@ export default function ProzessPage() {
       <div>
         <h2 style={{ color: "#f3f4f6", margin: "0 0 4px", fontSize: 20 }}>BPMN-Diagramm generieren</h2>
         <p style={{ color: "#6b7280", margin: 0, fontSize: 14 }}>
-          Beschreibe deinen Geschäftsprozess in einfacher Sprache — die KI erstellt ein BPMN 2.0 Diagramm.
+          Beschreibe den Ablauf in einfacher Sprache. Die KI erstellt einen BPMN-Entwurf; prüfe ihn gegen den tatsächlichen Prozess.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export default function ProzessPage() {
           <textarea
             value={beschreibung}
             onChange={(e) => setBeschreibung(e.target.value)}
-            placeholder="z.B. Rechnung kommt per E-Mail rein, Buchhaltung prüft den Betrag, bei Betrag über 1000€ genehmigt der Chef, danach erfolgt die Zahlung..."
+            placeholder="z. B. Rechnung kommt per E-Mail an, Buchhaltung prüft Betrag und Bestellbezug, fehlende Angaben werden geklärt, danach wird die Rechnung an den Freigabeprozess übergeben …"
             rows={5}
             required
             style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }}
