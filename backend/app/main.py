@@ -6,8 +6,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api import dokumente, prozesse, health
 
 app = FastAPI(
-    title="DocFlow AI API",
-    description="KI-gestützte Dokumentenverarbeitung und Prozessanalyse",
+    title="ProDoc AI API",
+    description="Dokumentenextraktion und Prozessdarstellung als Lern- und Pilotprototyp",
     version="0.1.0",
 )
 
