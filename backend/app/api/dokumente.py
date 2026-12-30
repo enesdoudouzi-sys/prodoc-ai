@@ -13,13 +13,17 @@ MAX_DATEI_BYTES = 10 * 1024 * 1024
 CHUNK_BYTES = 64 * 1024
 
 
+class LeeresDokumentError(ValueError):
+    """Das Dokument enthält keinen auslesbaren Text."""
+
+
 def _analysiere(suffix: str, inhalt: bytes):
     if suffix == ".pdf":
         text = text_aus_pdf(inhalt)
     else:
         text = inhalt.decode("utf-8")
     if not text.strip():
-        raise ValueError("Das Dokument enthält keinen auslesbaren Text.")
+        raise LeeresDokumentError("Das Dokument enthält keinen auslesbaren Text.")
     return extrahiere_dokument(text)
 
 
@@ -53,7 +57,7 @@ async def dokument_hochladen(datei: UploadFile = File(...)):
         )
     except UnicodeDecodeError as exc:
         raise HTTPException(400, "Textdateien müssen UTF-8-kodiert sein.") from exc
-    except ValueError as exc:
+    except LeeresDokumentError as exc:
         raise HTTPException(422, str(exc)) from exc
     except Exception:
         logger.exception("Dokument konnte nicht analysiert werden")
