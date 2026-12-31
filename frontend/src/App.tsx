@@ -14,7 +14,7 @@ export default function App() {
         <div style={{ maxWidth: 900, margin: "0 auto", display: "flex", alignItems: "center", gap: 32, height: 60 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontSize: 22 }}>⚡</span>
-            <span style={{ color: "#f3f4f6", fontWeight: 700, fontSize: 18, letterSpacing: -0.5 }}>DocFlow AI</span>
+            <span style={{ color: "#f3f4f6", fontWeight: 700, fontSize: 18, letterSpacing: -0.5 }}>ProDoc AI</span>
             <span style={{ background: "#1f2937", color: "#6b7280", fontSize: 11, padding: "2px 8px", borderRadius: 20 }}>Beta</span>
           </div>
 
