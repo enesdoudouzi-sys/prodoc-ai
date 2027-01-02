@@ -31,11 +31,11 @@ Das Repository zeigt Python-/FastAPI-Entwicklung, LLM-Integration mit strukturie
 
 | Bereich | Aktueller Umfang |
 |---|---|
-| Dokumente | PDF, TXT und Markdown; Upload-Limit 10 MB |
+| Dokumente | PDF, TXT und Markdown; Upload-Limit 10 MB |\n| Verlauf und Export | Extraktionsergebnisse lokal im Browser speichern und als CSV exportieren |
 | Extraktion | Typ (Rechnung, Vertrag, Bestellung oder unbekannt), Absender, Empfänger, Datum, Betrag, Referenz und Kurzbeschreibung |
 | Prozesse | Prozessbeschreibung an Gemini senden und BPMN-XML sowie Prozessschritte erzeugen |
 | BPMN | XML-Grundstruktur prüfen und Diagramm im Browser mit `bpmn-js` anzeigen |
-| Datenschutz | Ergebnisse bleiben im aktuellen Browserfenster; es gibt keine geteilte serverseitige Dokumenthistorie |
+| Datenschutz | Ergebnisse bleiben lokal in diesem Browser; es gibt keine geteilte serverseitige Dokumenthistorie |
 | Qualität | API-Tests mit gemockten Gemini-Aufrufen; GitHub Actions führt Backend-Tests aus |
 
 ## Architektur
@@ -133,7 +133,7 @@ Die API-Tests mocken Gemini-Aufrufe; für sie ist kein API-Schlüssel erforderli
 
 ## Grenzen und Datenschutz
 
-- Dokumentergebnisse werden nur im aktuellen Frontend-Zustand gehalten. Nach Neuladen der Seite sind sie nicht mehr sichtbar.
+- Ergebnisse werden lokal im Browser gespeichert (`localStorage`) und bleiben nach einem Neuladen auf diesem Gerät sichtbar. „Verlauf löschen“ entfernt die gespeicherten Ergebnisse. Es gibt keine Benutzerkonten oder geräteübergreifende Synchronisierung.\n- Der CSV-Export wird im Browser erstellt; nur extrahierte Metadaten werden exportiert.
 - Dokumenttext und Prozessbeschreibung werden zur Verarbeitung an Google Gemini gesendet. Die Extraktion übermittelt bis zu 4.000 Zeichen aus dem Dokument.
 - Lade keine vertraulichen oder personenbezogenen Dokumente in diese Demo.
 - Das BPMN-XML wird auf Wohlgeformtheit und einige BPMN-Grundelemente geprüft, aber nicht gegen das vollständige BPMN-Schema validiert. Ergebnisse fachlich prüfen.
