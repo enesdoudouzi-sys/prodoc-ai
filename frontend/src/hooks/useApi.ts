@@ -1,7 +1,68 @@
 import { useState } from "react";
 import type { DokumentErgebnis, BpmnErgebnis } from "../types";
 
-const BASE = "/api";
+interface ViteImportMetaEnv {
+  readonly VITE_API_URL?: string;
+}
+
+interface ViteImportMeta extends ImportMeta {
+  readonly env: ViteImportMetaEnv;
+}
+
+const BASE = ((import.meta as ViteImportMeta).env.VITE_API_URL || "/api").replace(/\/$/, "");
+
+const HISTORY_KEY = "prodoc.document-history.v1";
+
+export function gespeicherteDokumenteLaden(): DokumentErgebnis[] {
+  try {
+    const raw = window.localStorage.getItem(HISTORY_KEY);
+    if (!raw) return [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed as DokumentErgebnis[] : [];
+  } catch {
+    return [];
+  }
+}
+
+export function gespeicherteDokumenteSpeichern(documents: DokumentErgebnis[]) {
+  try {
+    window.localStorage.setItem(HISTORY_KEY, JSON.stringify(documents));
+  } catch {
+    // Keep the current session usable if browser storage is disabled or full.
+  }
+}
+
+function csvCell(value: unknown): string {
+  let text = value == null ? "" : String(value);
+  if (/^[\s]*[=+@\-\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+export function dokumenteCsvHerunterladen(documents: DokumentErgebnis[]) {
+  const rows = [
+    ["ID", "Erstellt am", "Dateiname", "Status", "Typ", "Absender", "Empfänger", "Datum", "Betrag", "Referenz", "Beschreibung"],
+    ...documents.map((document) => [
+      document.id,
+      document.created_at,
+      document.dateiname,
+      document.status,
+      document.daten?.typ ?? document.typ,
+      document.daten?.absender,
+      document.daten?.empfaenger,
+      document.daten?.datum,
+      document.daten?.betrag,
+      document.daten?.referenz,
+      document.daten?.beschreibung,
+    ]),
+  ];
+  const csv = `\ufeff${rows.map((row) => row.map(csvCell).join(";")).join("\r\n")}`;
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "prodoc-dokumente.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export function useDokumentUpload() {
   const [loading, setLoading] = useState(false);
@@ -58,3 +119,4 @@ export function useBpmnGenerator() {
 
   return { generate, loading, error };
 }
+
