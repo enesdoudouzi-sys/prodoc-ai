@@ -24,7 +24,9 @@
 | 🤖 **KI-Extraktion** | Typ, Absender, Empfänger, Datum, Betrag, Referenz via Gemini |
 | 🔄 **BPMN-Generierung** | Prozessbeschreibung → valides BPMN 2.0 XML |
 | 👁️ **BPMN-Viewer** | Interaktive Visualisierung mit bpmn.js |
-| 📋 **Verlauf** | Alle verarbeiteten Dokumente mit Zeitstempel |
+| 📋 **Dauerhafter Verlauf** | Extrahierte Metadaten bleiben nach Neustarts erhalten (SQLite) |
+| 📤 **CSV-Export** | Ergebnisse lassen sich UTF-8/Excel-kompatibel exportieren |
+| 🧾 **Datensparsamkeit** | Originaldateien werden nur im Arbeitsspeicher verarbeitet und nicht gespeichert |
 
 ---
 
@@ -103,6 +105,7 @@ npm run dev
 | `GET` | `/health` | Status-Check |
 | `POST` | `/dokumente/` | Dokument hochladen + analysieren |
 | `GET` | `/dokumente/` | Alle verarbeiteten Dokumente |
+| `GET` | `/dokumente/export.csv` | Verlauf als CSV herunterladen |
 | `DELETE` | `/dokumente/` | Verlauf leeren |
 | `POST` | `/prozesse/bpmn` | Prozessbeschreibung → BPMN XML |
 
@@ -130,6 +133,10 @@ curl -X POST http://localhost:8000/dokumente/ \
 }
 ```
 
+Der SQLite-Pfad wird mit `PRODOC_DB_PATH` konfiguriert. Für Hosting mit flüchtigem Dateisystem muss ein persistentes Volume eingebunden und `PRODOC_DB_PATH` auf dieses Volume gesetzt werden. `CORS_ORIGINS` enthält eine kommaseparierte Liste der erlaubten Frontend-Origins. Das Frontend kann mit `VITE_API_URL` auf die öffentliche API zeigen; ohne Variable nutzt es den lokalen `/api`-Proxy.
+
+Der CSV-Export enthält nur die extrahierten Metadaten. Tabellenkalkulations-Formeln in Textfeldern werden beim Export neutralisiert.
+
 ---
 
 ## Lernmodule — Enes Doudouzi (AI Engineering)
@@ -138,11 +145,11 @@ curl -X POST http://localhost:8000/dokumente/ \
 |---|---|---|---|
 | E-001 | Prototyp-Review & Tech-Stack | 1 | ✅ Fertig |
 | E-002 | Datenmodell: Mehrfachpositionen | 2 | ⬜ Offen |
-| E-003 | SQLite DB + SQLAlchemy | 3 | ⬜ Offen |
+| E-003 | SQLite DB + SQLAlchemy | 3 | ✅ SQLite implementiert |
 | E-004 | Event Log Design | 3 | ⬜ Offen |
 | E-005 | Regelbasierter Extraktor (Baseline) | 4 | ⬜ Offen |
 | E-006 | Evaluation: KI vs. Regelbasiert | 5 | ⬜ Offen |
-| E-007 | CSV / SQL Export-Endpoints | 6 | ⬜ Offen |
+| E-007 | CSV / SQL Export-Endpoints | 6 | ✅ CSV-Export implementiert |
 | E-008 | Docker + Cloud Deployment | 8 | ⬜ Offen |
 
 ---
@@ -153,3 +160,4 @@ curl -X POST http://localhost:8000/dokumente/ \
 **Ahmet** — Process Optimization & Business Analysis
 
 *Intelligent Process Optimization Lab*
+
