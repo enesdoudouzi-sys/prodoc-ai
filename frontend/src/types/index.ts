@@ -12,6 +12,8 @@ export interface ExtrahierteDaten {
 }
 
 export interface DokumentErgebnis {
+  id: string;
+  created_at: string;
   dateiname: string;
   status: "erfolgreich" | "fehler";
   typ?: DokumentTyp;
@@ -25,3 +27,4 @@ export interface BpmnErgebnis {
   beschreibung: string;
   schritte: string[];
 }
+
