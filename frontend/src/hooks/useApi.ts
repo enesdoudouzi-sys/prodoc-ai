@@ -1,7 +1,25 @@
 import { useState } from "react";
 import type { DokumentErgebnis, BpmnErgebnis } from "../types";
 
-const BASE = "/api";
+interface ViteImportMetaEnv {
+  readonly VITE_API_URL?: string;
+}
+
+interface ViteImportMeta extends ImportMeta {
+  readonly env: ViteImportMetaEnv;
+}
+
+const BASE = ((import.meta as ViteImportMeta).env.VITE_API_URL || "/api").replace(/\/$/, "");
+
+export function dokumenteExportUrl() {
+  return `${BASE}/dokumente/export.csv`;
+}
+
+export async function dokumenteLaden(): Promise<DokumentErgebnis[]> {
+  const res = await fetch(`${BASE}/dokumente/`);
+  if (!res.ok) throw new Error("Dokumentenverlauf konnte nicht geladen werden.");
+  return res.json();
+}
 
 export function useDokumentUpload() {
   const [loading, setLoading] = useState(false);
@@ -58,3 +76,4 @@ export function useBpmnGenerator() {
 
   return { generate, loading, error };
 }
+
